@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useDialKit } from 'dialkit';
-import { Constellation, ScanLocation } from '../types';
+import { Constellation, ScanLocation, Star } from '../types';
 import { ExportCard } from './ExportCard';
+import { StarLabels } from './StarLabels';
 import { TwinklingStars } from './TwinklingStars';
 import { describeVisibility, getBrightestStar, parseLightYears, voyagerTravelTime } from '../utils';
 import { WindowPanel } from './WindowPanel';
@@ -22,6 +23,9 @@ const METRIC_DEFINITIONS: Record<string, string> = {
 };
 
 const METRIC_LABEL_CLASSES = 'font-body uppercase text-ink-muted underline decoration-dotted decoration-phosphor/40 light:decoration-phosphor underline-offset-2 hover:bg-ink/10';
+
+// Half of the w-3 / w-2 / w-1 star dots below.
+const starRadius = (star: Star) => (star.size === 'lg' ? 6 : star.size === 'md' ? 4 : 2);
 
 export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: string; scanLocation?: ScanLocation }> = ({ data, scanDate, scanLocation }) => {
   const scanLat = scanLocation?.lat;
@@ -95,14 +99,14 @@ export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: str
                           star.size === 'lg' ? 'w-3 h-3' : star.size === 'md' ? 'w-2 h-2' : 'w-1 h-1'
                         } ${selectedStarIndex === i ? 'scale-150 ring-4 ring-phosphor/40 light:ring-phosphor' : 'hover:scale-125'}`}
                         style={{ top: `${star.y}%`, left: `${star.x}%`, transform: 'translate(-50%, -50%)' }}
-                      >
-                        {star.name && (
-                          <span className="absolute top-4 left-0 text-label font-mono whitespace-nowrap opacity-100">
-                            {star.name}
-                          </span>
-                        )}
-                      </div>
+                      />
                     ))}
+                    <StarLabels
+                      stars={data.stars}
+                      connections={data.connections}
+                      radiusOf={starRadius}
+                      onSelect={(i) => setSelectedStarIndex(selectedStarIndex === i ? null : i)}
+                    />
                   </div>
 
                   {/* Star Data Overlay */}

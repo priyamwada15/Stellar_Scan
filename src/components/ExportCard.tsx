@@ -4,6 +4,7 @@ import { useDialKit } from 'dialkit';
 import { toPng } from 'html-to-image';
 import { Constellation, ScanLocation } from '../types';
 import { getBrightestStar, parseLightYears, voyagerTravelTime } from '../utils';
+import { StarLabels } from './StarLabels';
 import { TwinklingStars } from './TwinklingStars';
 
 interface ExportCardProps {
@@ -12,6 +13,9 @@ interface ExportCardProps {
   location?: ScanLocation;
   onClose: () => void;
 }
+
+// Half of the w-1.5 star dots below.
+const starRadius = () => 3;
 
 export const ExportCard: React.FC<ExportCardProps> = ({ data, scanDate, location, onClose }) => {
   const locationLabel = location ? [location.name, location.country || location.admin1].filter(Boolean).join(', ') : null;
@@ -149,14 +153,9 @@ export const ExportCard: React.FC<ExportCardProps> = ({ data, scanDate, location
                           key={i}
                           className="absolute bg-star shadow-[var(--glow-star)] rounded-full w-1.5 h-1.5"
                           style={{ top: `${star.y}%`, left: `${star.x}%`, transform: 'translate(-50%, -50%)' }}
-                        >
-                          {star.name && (
-                            <span className="absolute top-4 left-0 text-label font-mono whitespace-nowrap opacity-100">
-                              {star.name}
-                            </span>
-                          )}
-                        </div>
+                        />
                       ))}
+                      <StarLabels stars={data.stars} connections={data.connections} radiusOf={starRadius} />
                     </div>
                   </motion.div>
                 </div>

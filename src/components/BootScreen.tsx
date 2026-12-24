@@ -17,7 +17,8 @@ const BOOT_LOGS = [
 ];
 
 export const BootScreen: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
-  const [visibleLogs, setVisibleLogs] = useState<string[]>([]);
+  const [visibleCount, setVisibleCount] = useState(0);
+  const visibleLogs = BOOT_LOGS.slice(0, visibleCount);
   const [progress, setProgress] = useState(0);
   // Preview aid: visit with `?boot=hold` in the URL to let this screen run
   // through its animation and then just sit there instead of auto-advancing
@@ -31,14 +32,8 @@ export const BootScreen: React.FC<{ onComplete: () => void }> = ({ onComplete })
     // the same factor (150ms -> 250ms) so all 12 lines still finish well
     // before the bar does (3000ms vs 4200ms, the same ~72% fraction as
     // before), leaving room for the AWAITING_USER_HANDSHAKE_ pulse.
-    let logIndex = 0;
     const logInterval = setInterval(() => {
-      if (logIndex < BOOT_LOGS.length) {
-        setVisibleLogs(prev => [...prev, BOOT_LOGS[logIndex]]);
-        logIndex++;
-      } else {
-        clearInterval(logInterval);
-      }
+      setVisibleCount(prev => Math.min(prev + 1, BOOT_LOGS.length));
     }, 250);
 
     const progressInterval = setInterval(() => {
