@@ -63,7 +63,7 @@ export const ExportCard: React.FC<ExportCardProps> = ({ data, scanDate, location
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-void/50"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-void/50 light:bg-void/90"
       onClick={onClose}
     >
       <div className="flex flex-col items-center gap-8" onClick={(e) => e.stopPropagation()}>
@@ -79,7 +79,7 @@ export const ExportCard: React.FC<ExportCardProps> = ({ data, scanDate, location
           >
             <div
               ref={cardRef}
-              className="relative w-full bg-void-dark border-[3px] border-double border-phosphor/25 shadow-[0_0_50px_rgba(46,204,88,0.2)] flex flex-col p-6"
+              className="relative w-full bg-void-dark border-[6px] border-double border-ink/20 shadow-[var(--shadow-card)] flex flex-col p-6"
               style={{ transformStyle: 'preserve-3d' }}
             >
               {/* Iridescent Sheen Overlay */}
@@ -89,9 +89,9 @@ export const ExportCard: React.FC<ExportCardProps> = ({ data, scanDate, location
               <div className="relative z-10 flex flex-col" style={{ transformStyle: 'preserve-3d' }}>
                 {/* Header */}
                 <div className="flex justify-between items-start mb-4">
-                  <h3 className="font-headline font-black text-phosphor glow-text uppercase leading-none" style={{ fontSize: `${fontSizes.title}px` }}>{data.name}</h3>
+                  <h3 className="font-headline font-black text-ink glow-text uppercase leading-none" style={{ fontSize: `${fontSizes.title}px` }}>{data.name}</h3>
                   {locationLabel && (
-                    <div className="px-2 py-1 border border-phosphor/30 font-body text-phosphor uppercase" style={{ fontSize: `${fontSizes.sectorTag}px` }}>
+                    <div className="px-2 py-1 border border-ink/20 font-body text-ink uppercase" style={{ fontSize: `${fontSizes.sectorTag}px` }}>
                       {locationLabel}
                     </div>
                   )}
@@ -100,7 +100,7 @@ export const ExportCard: React.FC<ExportCardProps> = ({ data, scanDate, location
                 {/* Visualizer Area: fixed aspect ratio anchor, independent of surrounding text growth */}
                 <div className="w-full aspect-[298.8/246.6] relative mb-4" style={{ transformStyle: 'preserve-3d' }}>
                   {/* Flat frame: stays on the card surface, clips the starfield to its bounds */}
-                  <div className="absolute inset-0 bg-void border border-phosphor/20 overflow-hidden">
+                  <div className="absolute inset-0 bg-void border border-ink/20 overflow-hidden">
                     {/* Twinkling starfield backdrop */}
                     <TwinklingStars />
 
@@ -109,7 +109,7 @@ export const ExportCard: React.FC<ExportCardProps> = ({ data, scanDate, location
                       <div
                         className="w-[70%] h-[26%]"
                         style={{
-                          background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.35) 50%, transparent 75%)',
+                          background: 'var(--contact-shadow)',
                           filter: 'blur(6px)',
                         }}
                       />
@@ -123,9 +123,10 @@ export const ExportCard: React.FC<ExportCardProps> = ({ data, scanDate, location
                   >
                     <div
                       className="w-full h-full relative"
-                      style={{ filter: 'drop-shadow(0 26px 20px rgba(0,0,0,0.65)) drop-shadow(0 0 22px rgba(46,204,88,0.45))' }}
+                      style={{ filter: 'var(--constellation-lift)' }}
                     >
-                      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                      {/* Color sits on the svg, not the lines: html-to-image drops classes on svg children. */}
+                      <svg className="absolute inset-0 w-full h-full text-phosphor/40 light:text-phosphor" viewBox="0 0 100 100" preserveAspectRatio="none" style={{ filter: 'var(--glow-line)' }}>
                         {data.connections?.map(([startIdx, endIdx], i) => {
                           const start = data.stars[startIdx];
                           const end = data.stars[endIdx];
@@ -137,9 +138,8 @@ export const ExportCard: React.FC<ExportCardProps> = ({ data, scanDate, location
                               y1={`${start.y}%`}
                               x2={`${end.x}%`}
                               y2={`${end.y}%`}
-                              stroke="#2ECC58"
+                              stroke="currentColor"
                               strokeWidth="1"
-                              strokeOpacity="0.4"
                             />
                           );
                         })}
@@ -147,7 +147,7 @@ export const ExportCard: React.FC<ExportCardProps> = ({ data, scanDate, location
                       {data.stars.map((star, i) => (
                         <div
                           key={i}
-                          className="absolute bg-phosphor shadow-[0_0_8px_#2ECC58] rounded-full w-1.5 h-1.5"
+                          className="absolute bg-star shadow-[var(--glow-star)] rounded-full w-1.5 h-1.5"
                           style={{ top: `${star.y}%`, left: `${star.x}%`, transform: 'translate(-50%, -50%)' }}
                         >
                           {star.name && (
@@ -163,30 +163,30 @@ export const ExportCard: React.FC<ExportCardProps> = ({ data, scanDate, location
 
                 {/* Stats Grid */}
                 <div className="grid grid-cols-2 gap-3 mb-4">
-                  <div className="bg-void-light p-2 border border-phosphor/10">
-                    <div className="text-phosphor/55 uppercase mb-1" style={{ fontSize: `${fontSizes.statLabel}px` }}>Epoch</div>
-                    <div className="text-phosphor font-body" style={{ fontSize: `${fontSizes.statValue}px` }}>{scanDate}</div>
+                  <div className="bg-void-light p-2 border border-ink/20">
+                    <div className="text-ink-muted uppercase mb-1" style={{ fontSize: `${fontSizes.statLabel}px` }}>Epoch</div>
+                    <div className="text-ink font-body" style={{ fontSize: `${fontSizes.statValue}px` }}>{scanDate}</div>
                   </div>
-                  <div className="bg-void-light p-2 border border-phosphor/10">
-                    <div className="text-phosphor/55 uppercase mb-1" style={{ fontSize: `${fontSizes.statLabel}px` }}>Distance</div>
-                    <div className="text-phosphor font-body" style={{ fontSize: `${fontSizes.statValue}px` }}>
+                  <div className="bg-void-light p-2 border border-ink/20">
+                    <div className="text-ink-muted uppercase mb-1" style={{ fontSize: `${fontSizes.statLabel}px` }}>Distance</div>
+                    <div className="text-ink font-body" style={{ fontSize: `${fontSizes.statValue}px` }}>
                       {constellationLightYears !== null ? `${constellationLightYears.toLocaleString()} LY` : data.distance}
                     </div>
                     {constellationLightYears !== null && (
-                      <div className="text-phosphor/55" style={{ fontSize: `${fontSizes.statLabel}px` }}>
+                      <div className="text-ink-muted" style={{ fontSize: `${fontSizes.statLabel}px` }}>
                         {voyagerTravelTime(constellationLightYears)}
                       </div>
                     )}
                   </div>
-                  <div className="bg-void-light p-2 border border-phosphor/10">
-                    <div className="text-phosphor/55 uppercase mb-1" style={{ fontSize: `${fontSizes.statLabel}px` }}>Brightest Star</div>
-                    <div className="text-phosphor font-body" style={{ fontSize: `${fontSizes.statValue}px` }}>
+                  <div className="bg-void-light p-2 border border-ink/20">
+                    <div className="text-ink-muted uppercase mb-1" style={{ fontSize: `${fontSizes.statLabel}px` }}>Brightest Star</div>
+                    <div className="text-ink font-body" style={{ fontSize: `${fontSizes.statValue}px` }}>
                       {brightestStar ? `${brightestStar.name} (${brightestStar.magnitude?.toFixed(2)})` : 'N/A'}
                     </div>
                   </div>
-                  <div className="bg-void-light p-2 border border-phosphor/10">
-                    <div className="text-phosphor/55 uppercase mb-1" style={{ fontSize: `${fontSizes.statLabel}px` }}>Cloud Cover</div>
-                    <div className="text-phosphor font-body" style={{ fontSize: `${fontSizes.statValue}px` }}>
+                  <div className="bg-void-light p-2 border border-ink/20">
+                    <div className="text-ink-muted uppercase mb-1" style={{ fontSize: `${fontSizes.statLabel}px` }}>Cloud Cover</div>
+                    <div className="text-ink font-body" style={{ fontSize: `${fontSizes.statValue}px` }}>
                       {data.cloudCover ? `${data.cloudCover.percent}% (${data.cloudCover.label})` : 'N/A'}
                     </div>
                   </div>

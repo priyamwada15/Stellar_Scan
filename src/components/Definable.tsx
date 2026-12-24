@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 
 const DEFAULT_BUTTON_CLASSES =
-  'font-body text-phosphor underline decoration-dotted decoration-phosphor/40 underline-offset-4 hover:bg-phosphor/10';
+  'font-body text-ink underline decoration-dotted decoration-phosphor/40 light:decoration-phosphor underline-offset-4 hover:bg-ink/10';
 
 export const Definable: React.FC<{
   label: string;
@@ -33,7 +33,7 @@ export const Definable: React.FC<{
         {label}
       </button>
       {open && (
-        <div className="absolute z-30 right-0 top-full mt-2 w-56 p-3 bg-void-dark border border-phosphor/30 text-label text-phosphor/75 leading-relaxed font-body shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+        <div className="absolute z-30 right-0 top-full mt-2 w-56 p-3 bg-void-dark border border-ink/30 text-label text-ink-soft leading-relaxed font-body shadow-[var(--shadow-popover)]">
           {definition}
         </div>
       )}

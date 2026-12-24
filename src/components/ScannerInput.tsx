@@ -52,21 +52,21 @@ export const ScannerInput: React.FC<{
 
   return (
     <main className="pt-24 pb-12 px-6 md:px-12 max-w-7xl mx-auto min-h-screen flex flex-col">
-      <div className="mb-8 flex flex-wrap items-center gap-2 opacity-60">
+      <div className="mb-8 flex flex-wrap items-center gap-2 opacity-60 light:opacity-75">
         <span className="font-body text-label uppercase tracking-widest">ROOT</span>
         <span className="font-body text-label">&gt;</span>
         <span className="font-body text-label uppercase tracking-widest">TEMPORAL_ARCHIVES</span>
         <span className="font-body text-label">&gt;</span>
-        <span className="font-body text-label uppercase tracking-widest text-phosphor">DATE_QUERY</span>
+        <span className="font-body text-label uppercase tracking-widest text-ink">DATE_QUERY</span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 flex-grow">
         <div className="lg:col-span-12 flex flex-col gap-8">
           <section>
-            <h2 className="font-headline text-display font-extrabold text-phosphor mb-4 tracking-tighter glow-text uppercase">
+            <h2 className="font-headline text-display font-extrabold text-ink mb-4 tracking-tighter glow-text uppercase">
               INITIALIZE SCANNER
             </h2>
-            <p className="font-body text-body text-phosphor/70 mb-8 leading-relaxed">
+            <p className="font-body text-body text-ink-soft mb-8 leading-relaxed">
               System cross-references your date and location against real sky positions to identify the dominant constellation. Specify both to sync.
             </p>
 
@@ -78,16 +78,16 @@ export const ScannerInput: React.FC<{
                 </div>
               )}
               {/* Date + Location Input */}
-              <div className="bg-void-dark p-4 md:p-6 font-body">
+              <div className="bg-void-dark light:border light:border-ink/10 p-4 md:p-6 font-body">
                 <div
                   className="relative group cursor-text"
                   onClick={() => dateInputRef.current?.focus()}
                 >
                   <div className="flex items-start gap-3 md:gap-4">
-                    <span className="text-phosphor font-bold text-heading">&gt;</span>
+                    <span className="text-signal font-bold text-heading">&gt;</span>
                     <div className="flex-grow overflow-hidden">
                       <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-x-3 text-heading uppercase tracking-tighter">
-                        <span className="text-phosphor/55 whitespace-nowrap">SET_TARGET_DATE</span>
+                        <span className="text-ink-muted light:text-ink-soft whitespace-nowrap">SET_TARGET_DATE</span>
                         <div className="relative flex items-center min-w-0">
                           <input
                             ref={dateInputRef}
@@ -100,14 +100,14 @@ export const ScannerInput: React.FC<{
                             onBlur={() => setDateFocused(false)}
                             className="absolute inset-0 opacity-0 cursor-text w-full z-10"
                           />
-                          <span className="text-phosphor underline decoration-2 underline-offset-4 md:underline-offset-8 inline-block truncate">
+                          <span className="text-ink underline decoration-phosphor decoration-2 underline-offset-4 md:underline-offset-8 inline-block truncate">
                             {date}
                           </span>
                           <span
                             className={`w-3 h-6 md:w-4 md:h-8 bg-phosphor ml-1 flex-shrink-0 ${dateFocused ? 'cursor-blink' : 'opacity-0'}`}
                           ></span>
                           {!date && (
-                            <span className="text-phosphor/30 underline decoration-2 underline-offset-4 md:underline-offset-8 inline-block truncate ml-1">
+                            <span className="text-ink-faint underline decoration-phosphor decoration-2 underline-offset-4 md:underline-offset-8 inline-block truncate ml-1">
                               YYYY.MM.DD
                             </span>
                           )}

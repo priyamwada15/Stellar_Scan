@@ -8,11 +8,11 @@ export const Meter: React.FC<{
   const clamped = Math.max(0, Math.min(100, percent));
   return (
     <div className="mb-3">
-      <div className="font-body text-label uppercase tracking-widest text-phosphor/50 mb-1">
+      <div className="font-body text-label uppercase tracking-widest text-ink-muted mb-1">
         {label}
       </div>
       <div className="flex items-center gap-1">
-        <div className="w-1.5 self-stretch border-t border-b border-l border-phosphor/25" aria-hidden="true" />
+        <div className="w-1.5 self-stretch border-t border-b border-l border-ink/25" aria-hidden="true" />
         <div className="flex-1 h-4 bg-void-dark overflow-hidden">
           <div
             className="h-full transition-[width] duration-150 ease-out"
@@ -24,7 +24,7 @@ export const Meter: React.FC<{
             }}
           />
         </div>
-        <div className="w-1.5 self-stretch border-t border-b border-r border-phosphor/25" aria-hidden="true" />
+        <div className="w-1.5 self-stretch border-t border-b border-r border-ink/25" aria-hidden="true" />
         <span className="font-body text-body-sm text-accent w-16 text-right flex-shrink-0">
           {value}
         </span>
