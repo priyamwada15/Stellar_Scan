@@ -95,7 +95,7 @@ export default function App() {
         return (
           <div className="flex flex-col items-center justify-center h-screen bg-void">
             <PixelLoader />
-            <h2 className="font-headline text-title text-phosphor glow-text animate-pulse">DECRYPTING_TEMPORAL_DATA...</h2>
+            <h2 className="font-headline text-title text-ink glow-text animate-pulse">DECRYPTING_TEMPORAL_DATA...</h2>
           </div>
         );
       case 'DETAIL':

@@ -92,12 +92,12 @@ export const LocationSearch: React.FC<{
         }}
       >
         <div className="flex items-start gap-3 md:gap-4">
-          <span className="text-phosphor font-bold text-heading">&gt;</span>
+          <span className="text-signal font-bold text-heading">&gt;</span>
           <div className="flex-grow overflow-hidden">
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-x-3 text-heading uppercase tracking-tighter">
-              <span className="text-phosphor/55 whitespace-nowrap">SET_TARGET_LOCATION</span>
+              <span className="text-ink-muted light:text-ink-soft whitespace-nowrap">SET_TARGET_LOCATION</span>
               {location ? (
-                <span className="text-phosphor underline decoration-2 underline-offset-4 md:underline-offset-8 truncate">
+                <span className="text-ink underline decoration-phosphor decoration-2 underline-offset-4 md:underline-offset-8 truncate">
                   {location.name}{location.country ? `, ${location.country}` : ''}
                 </span>
               ) : (
@@ -137,12 +137,12 @@ export const LocationSearch: React.FC<{
                     autoComplete="off"
                     autoFocus
                   />
-                  <span className="text-phosphor inline-block truncate">{query}</span>
+                  <span className="text-ink inline-block truncate">{query}</span>
                   <span
                     className={`w-3 h-6 md:w-4 md:h-8 bg-phosphor ml-1 flex-shrink-0 ${focused ? 'cursor-blink' : 'opacity-0'}`}
                   ></span>
                   {!query && (
-                    <span className="text-phosphor/30 inline-block truncate ml-1">TYPE_A_CITY_NAME</span>
+                    <span className="text-ink-faint inline-block truncate ml-1">TYPE_A_CITY_NAME</span>
                   )}
                 </div>
               )}
@@ -156,13 +156,13 @@ export const LocationSearch: React.FC<{
           id={listboxId}
           role="listbox"
           aria-label="Location results"
-          className="absolute left-0 right-0 top-full mt-1 bg-void-dark border border-phosphor/30 z-20 max-h-64 overflow-y-auto"
+          className="absolute left-0 right-0 top-full mt-1 bg-void-dark border border-ink/30 z-20 max-h-64 overflow-y-auto"
         >
           {searching && (
-            <div className="p-3 text-label text-phosphor/55 uppercase tracking-widest">Searching_</div>
+            <div className="p-3 text-label text-ink-muted uppercase tracking-widest">Searching_</div>
           )}
           {!searching && results.length === 0 && (
-            <div className="p-3 text-label text-phosphor/55 uppercase tracking-widest">No matches found</div>
+            <div className="p-3 text-label text-ink-muted uppercase tracking-widest">No matches found</div>
           )}
           {!searching && results.map((r, i) => (
             <button
@@ -173,12 +173,12 @@ export const LocationSearch: React.FC<{
               type="button"
               onClick={() => selectResult(r)}
               onMouseEnter={() => setActiveIndex(i)}
-              className={`w-full text-left p-3 transition-all border-b border-phosphor/10 last:border-b-0 ${
-                activeIndex === i ? 'bg-phosphor/10' : 'hover:bg-phosphor/10'
+              className={`w-full text-left p-3 transition-all border-b border-ink/10 last:border-b-0 ${
+                activeIndex === i ? 'bg-ink/10' : 'hover:bg-ink/10'
               }`}
             >
-              <div className="font-body text-body-sm text-phosphor uppercase">{r.name}</div>
-              <div className="font-body text-label text-phosphor/55 uppercase">
+              <div className="font-body text-body-sm text-ink uppercase">{r.name}</div>
+              <div className="font-body text-label text-ink-muted uppercase">
                 {[r.admin1, r.country].filter(Boolean).join(', ') || 'Unknown region'}
               </div>
             </button>

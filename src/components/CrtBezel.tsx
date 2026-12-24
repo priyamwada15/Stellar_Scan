@@ -84,9 +84,9 @@ export const CrtBezel: React.FC = () => {
       <svg className="absolute inset-0 w-full h-full" viewBox={`0 0 ${w} ${h}`}>
         <defs>
           <linearGradient id="crtHousingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#1c1c1a" />
-            <stop offset="60%" stopColor="#060605" />
-            <stop offset="100%" stopColor="#020201" />
+            <stop offset="0%" stopColor="var(--housing-from)" />
+            <stop offset="60%" stopColor="var(--housing-mid)" />
+            <stop offset="100%" stopColor="var(--housing-to)" />
           </linearGradient>
         </defs>
         <path d={`M0 0 H${w} V${h} H0 Z ${barrelPath}`} fill="url(#crtHousingGrad)" fillRule="evenodd" />
@@ -96,8 +96,9 @@ export const CrtBezel: React.FC = () => {
           so they only cover the visible "glass," not the housing plastic.
           `clip-path: path(...)` takes real CSS pixels directly — no
           objectBoundingBox conversion or separate SVG <clipPath> needed now
-          that the path is already in the element's own pixel space. */}
-      <div className="absolute inset-0" style={{ clipPath: `path('${barrelPath}')` }}>
+          that the path is already in the element's own pixel space.
+          Dark mode only: on a light screen they read as dirt. */}
+      <div className="absolute inset-0 light:hidden" style={{ clipPath: `path('${barrelPath}')` }}>
         <div
           className="absolute inset-0 mix-blend-multiply"
           style={{
@@ -130,8 +131,8 @@ export const CrtBezel: React.FC = () => {
       {/* Rim glow along the aperture edge, outside the clip so its blur isn't
           itself clipped away. The path is already real CSS pixels, so a
           plain `strokeWidth` needs no non-scaling-stroke workaround. */}
-      <svg className="absolute inset-0 w-full h-full" viewBox={`0 0 ${w} ${h}`} style={{ filter: 'blur(2px)' }}>
-        <path d={barrelPath} fill="none" stroke="rgba(46,204,88,0.35)" strokeWidth={2} />
+      <svg className="absolute inset-0 w-full h-full" viewBox={`0 0 ${w} ${h}`} style={{ filter: 'var(--housing-rim-blur)' }}>
+        <path d={barrelPath} fill="none" stroke="var(--housing-rim)" style={{ strokeWidth: 'var(--housing-rim-width)' }} />
       </svg>
     </div>
   );

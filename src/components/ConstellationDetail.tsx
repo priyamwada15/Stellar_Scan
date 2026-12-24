@@ -21,7 +21,7 @@ const METRIC_DEFINITIONS: Record<string, string> = {
   'Signal Drift': "The star pattern's apparent position, changing by this many degrees per year due to real motion through space (proper motion).",
 };
 
-const METRIC_LABEL_CLASSES = 'font-body uppercase text-phosphor/55 underline decoration-dotted decoration-phosphor/40 underline-offset-2 hover:bg-phosphor/10';
+const METRIC_LABEL_CLASSES = 'font-body uppercase text-ink-muted underline decoration-dotted decoration-phosphor/40 light:decoration-phosphor underline-offset-2 hover:bg-ink/10';
 
 export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: string; scanLocation?: ScanLocation }> = ({ data, scanDate, scanLocation }) => {
   const scanLat = scanLocation?.lat;
@@ -56,14 +56,14 @@ export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: str
             is shorter than its row track causes a visible snap when it runs out of room. */}
         <div className="lg:col-span-7 lg:self-stretch">
           <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:items-center">
-            <div className="aspect-square bg-void-dark relative overflow-hidden group border border-phosphor/10 lg:w-[min(100%,calc(100vh-12rem-var(--crt-margin,0px)))]">
-              <DitherField size={480} cell={8} className="opacity-10" />
+            <div className="aspect-square bg-void-dark relative overflow-hidden group border border-ink/10 lg:w-[min(100%,calc(100vh-12rem-var(--crt-margin,0px)))]">
+              <DitherField size={480} cell={8} className="opacity-10 light:hidden" />
               <TwinklingStars count={160} minOpacityRange={[0.4, 0.6]} maxOpacityRange={[0.85, 1]} />
               <div className="absolute inset-0 flex items-center justify-center p-4 md:p-12">
-                <div className="relative w-full h-full border border-phosphor/20 p-4 md:p-8">
+                <div className="relative w-full h-full border border-ink/20 p-4 md:p-8">
                   <div className="w-full h-full relative" onClick={() => setSelectedStarIndex(null)}>
                     {/* Connection Lines */}
-                    <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none" style={{ filter: 'var(--glow-line)' }}>
                       {data.connections?.map(([startIdx, endIdx], i) => {
                         const start = data.stars[startIdx];
                         const end = data.stars[endIdx];
@@ -77,7 +77,7 @@ export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: str
                             y2={`${end.y}%`}
                             stroke="currentColor"
                             strokeWidth="0.5"
-                            className="text-phosphor/50"
+                            className="text-phosphor/50 light:text-phosphor"
                           />
                         );
                       })}
@@ -91,9 +91,9 @@ export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: str
                           e.stopPropagation();
                           setSelectedStarIndex(selectedStarIndex === i ? null : i);
                         }}
-                        className={`absolute bg-phosphor shadow-[0_0_10px_#2ECC58] rounded-full cursor-pointer transition-all duration-300 ${
+                        className={`absolute bg-star shadow-[var(--glow-star)] rounded-full cursor-pointer transition-all duration-300 ${
                           star.size === 'lg' ? 'w-3 h-3' : star.size === 'md' ? 'w-2 h-2' : 'w-1 h-1'
-                        } ${selectedStarIndex === i ? 'scale-150 ring-4 ring-phosphor/40' : 'hover:scale-125'}`}
+                        } ${selectedStarIndex === i ? 'scale-150 ring-4 ring-phosphor/40 light:ring-phosphor' : 'hover:scale-125'}`}
                         style={{ top: `${star.y}%`, left: `${star.x}%`, transform: 'translate(-50%, -50%)' }}
                       >
                         {star.name && (
@@ -116,32 +116,32 @@ export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: str
                       >
                         <div className="space-y-2">
                           <div>
-                            <div className="uppercase text-phosphor/55" style={{ fontSize: panelFonts.label }}>Designation</div>
-                            <div className="text-phosphor font-body" style={{ fontSize: panelFonts.value }}>{selectedStar.name || `STAR_${data.name.slice(0,3)}_${selectedStarIndex}`}</div>
+                            <div className="uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Designation</div>
+                            <div className="text-ink font-body" style={{ fontSize: panelFonts.value }}>{selectedStar.name || `STAR_${data.name.slice(0,3)}_${selectedStarIndex}`}</div>
                           </div>
                           <div className="grid grid-cols-2 gap-2">
                             <div>
-                              <div className="uppercase text-phosphor/55" style={{ fontSize: panelFonts.label }}>Magnitude</div>
-                              <div className="text-phosphor font-body" style={{ fontSize: panelFonts.value }}>
+                              <div className="uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Magnitude</div>
+                              <div className="text-ink font-body" style={{ fontSize: panelFonts.value }}>
                                 {selectedStar.magnitude !== undefined ? selectedStar.magnitude.toFixed(2) : 'N/A'}
                               </div>
                             </div>
                             <div>
-                              <div className="uppercase text-phosphor/55" style={{ fontSize: panelFonts.label }}>Class</div>
-                              <div className="text-phosphor font-body" style={{ fontSize: panelFonts.value }}>{selectedStar.spectralClass || 'N/A'}</div>
+                              <div className="uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Class</div>
+                              <div className="text-ink font-body" style={{ fontSize: panelFonts.value }}>{selectedStar.spectralClass || 'N/A'}</div>
                             </div>
                           </div>
                           {selectedStar.starType && (
                             <div>
-                              <div className="uppercase text-phosphor/55" style={{ fontSize: panelFonts.label }}>Star Type</div>
-                              <div className="text-phosphor font-body" style={{ fontSize: panelFonts.value }}>{selectedStar.starType}</div>
+                              <div className="uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Star Type</div>
+                              <div className="text-ink font-body" style={{ fontSize: panelFonts.value }}>{selectedStar.starType}</div>
                             </div>
                           )}
                           {selectedStar.distance !== undefined && (
                             <div>
-                              <div className="uppercase text-phosphor/55" style={{ fontSize: panelFonts.label }}>Distance</div>
-                              <div className="text-phosphor font-body" style={{ fontSize: panelFonts.value }}>{selectedStar.distance.toLocaleString()} LY</div>
-                              <div className="text-phosphor/55" style={{ fontSize: panelFonts.label }}>{voyagerTravelTime(selectedStar.distance)} by spacecraft</div>
+                              <div className="uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Distance</div>
+                              <div className="text-ink font-body" style={{ fontSize: panelFonts.value }}>{selectedStar.distance.toLocaleString()} LY</div>
+                              <div className="text-ink-muted" style={{ fontSize: panelFonts.label }}>{voyagerTravelTime(selectedStar.distance)} by spacecraft</div>
                             </div>
                           )}
                         </div>
@@ -149,8 +149,8 @@ export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: str
                     </div>
                   )}
 
-                  <div className="absolute top-2 left-2 font-body text-label text-phosphor/50">Y_AXIS_V.992</div>
-                  <div className="absolute bottom-2 right-2 font-body text-label text-phosphor/50">X_AXIS_H.104</div>
+                  <div className="absolute top-2 left-2 font-body text-label text-ink-muted">Y_AXIS_V.992</div>
+                  <div className="absolute bottom-2 right-2 font-body text-label text-ink-muted">X_AXIS_H.104</div>
                 </div>
               </div>
             </div>
@@ -160,13 +160,13 @@ export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: str
         {/* Header, metrics, and profile panels column */}
         <div className="lg:col-span-5 flex flex-col gap-10">
           <div>
-            <div className="inline-block pr-3 py-1 bg-void-light mb-4 animate-pulse">
-              <span className="font-body text-label text-phosphor tracking-[0.2em] uppercase glow-text">
+            <div className="inline-block pr-3 py-1 bg-void-light light:bg-transparent mb-4 animate-pulse">
+              <span className="font-body text-label text-ink tracking-[0.2em] uppercase glow-text">
                 Constellation Identified // EPOCH {currentScanDate}
               </span>
             </div>
             <div className="flex items-center justify-between gap-4">
-              <h2 className="font-headline text-display font-extrabold tracking-tighter text-phosphor glow-text leading-none uppercase">
+              <h2 className="font-headline text-display font-extrabold tracking-tighter text-ink glow-text leading-none uppercase">
                 {data.name}
               </h2>
               <button
@@ -179,40 +179,40 @@ export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: str
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="bg-void-light p-3 md:p-4 border border-phosphor/10">
-              <div className="font-body text-label text-phosphor/55 uppercase mb-1 md:mb-2">Distance</div>
-              <div className="font-body text-heading text-phosphor">
+            <div className="bg-void-light p-3 md:p-4 border border-ink/10">
+              <div className="font-body text-label text-ink-muted uppercase mb-1 md:mb-2">Distance</div>
+              <div className="font-body text-heading text-ink">
                 {constellationLightYears !== null ? `${constellationLightYears.toLocaleString()} LY` : data.distance}
               </div>
               {constellationLightYears !== null && (
-                <div className="font-body text-label text-phosphor/55 mt-1">
+                <div className="font-body text-label text-ink-muted mt-1">
                   {voyagerTravelTime(constellationLightYears)} by spacecraft
                 </div>
               )}
             </div>
-            <div className="bg-void-light p-3 md:p-4 border border-phosphor/10">
-              <div className="font-body text-label text-phosphor/55 uppercase mb-1 md:mb-2">Cloud Cover Tonight</div>
-              <div className="font-body text-heading text-phosphor">
+            <div className="bg-void-light p-3 md:p-4 border border-ink/10">
+              <div className="font-body text-label text-ink-muted uppercase mb-1 md:mb-2">Cloud Cover Tonight</div>
+              <div className="font-body text-heading text-ink">
                 {data.cloudCover ? `${data.cloudCover.percent}%` : 'N/A'}
               </div>
               {data.cloudCover && (
-                <div className="font-body text-label text-phosphor/55 mt-1">{data.cloudCover.label}</div>
+                <div className="font-body text-label text-ink-muted mt-1">{data.cloudCover.label}</div>
               )}
               {!data.cloudCover && (
-                <div className="font-body text-label text-phosphor/55 mt-1">Outside forecast range</div>
+                <div className="font-body text-label text-ink-muted mt-1">Outside forecast range</div>
               )}
             </div>
           </div>
 
           <div className="flex flex-col gap-6">
             <WindowPanel title="Astronomical Profile" titleFontSize={panelFonts.title}>
-              <p className="font-body text-body-sm text-phosphor/75 leading-relaxed mb-6">
+              <p className="font-body text-body-sm text-ink-soft leading-relaxed mb-6">
                 {data.description}
               </p>
 
               <div className="space-y-3">
                 <div className="flex justify-between items-end gap-2">
-                  <span className="font-body uppercase text-phosphor/55" style={{ fontSize: panelFonts.label }}>Classification</span>
+                  <span className="font-body uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Classification</span>
                   <Definable
                     label={data.type}
                     definition={CLASSIFICATION_DEFINITIONS[data.type] || data.type}
@@ -220,21 +220,21 @@ export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: str
                   />
                 </div>
                 <div className="flex justify-between items-end gap-2">
-                  <span className="font-body uppercase text-phosphor/55" style={{ fontSize: panelFonts.label }}>Visibility</span>
-                  <span className="font-body text-phosphor text-right" style={{ fontSize: panelFonts.value }}>{describeVisibility(data.visibility, scanLat)}</span>
+                  <span className="font-body uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Visibility</span>
+                  <span className="font-body text-ink text-right" style={{ fontSize: panelFonts.value }}>{describeVisibility(data.visibility, scanLat)}</span>
                 </div>
                 <div className="flex justify-between items-end gap-2">
-                  <span className="font-body uppercase text-phosphor/55" style={{ fontSize: panelFonts.label }}>Best Seen</span>
-                  <span className="font-body text-phosphor" style={{ fontSize: panelFonts.value }}>{data.observationWindow}</span>
+                  <span className="font-body uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Best Seen</span>
+                  <span className="font-body text-ink" style={{ fontSize: panelFonts.value }}>{data.observationWindow}</span>
                 </div>
                 <div className="flex justify-between items-end gap-2">
-                  <span className="font-body uppercase text-phosphor/55" style={{ fontSize: panelFonts.label }}>Stellar Count</span>
-                  <span className="font-body text-phosphor" style={{ fontSize: panelFonts.value }}>{data.stars.length} Main Stars</span>
+                  <span className="font-body uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Stellar Count</span>
+                  <span className="font-body text-ink" style={{ fontSize: panelFonts.value }}>{data.stars.length} Main Stars</span>
                 </div>
                 {brightestStar && (
                   <div className="flex justify-between items-end gap-2">
-                    <span className="font-body uppercase text-phosphor/55" style={{ fontSize: panelFonts.label }}>Brightest Star</span>
-                    <span className="font-body text-phosphor" style={{ fontSize: panelFonts.value }}>
+                    <span className="font-body uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Brightest Star</span>
+                    <span className="font-body text-ink" style={{ fontSize: panelFonts.value }}>
                       {brightestStar.name} (mag {brightestStar.magnitude?.toFixed(2)})
                     </span>
                   </div>
@@ -251,7 +251,7 @@ export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: str
                     className={METRIC_LABEL_CLASSES}
                     style={{ fontSize: panelFonts.label }}
                   />
-                  <span className="font-body text-phosphor" style={{ fontSize: panelFonts.value }}>{data.spectralData.luminosity}</span>
+                  <span className="font-body text-ink" style={{ fontSize: panelFonts.value }}>{data.spectralData.luminosity}</span>
                 </div>
                 <div className="flex justify-between items-end gap-2">
                   <Definable
@@ -260,7 +260,7 @@ export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: str
                     className={METRIC_LABEL_CLASSES}
                     style={{ fontSize: panelFonts.label }}
                   />
-                  <span className="font-body text-phosphor" style={{ fontSize: panelFonts.value }}>{data.spectralData.nebulaDensity}</span>
+                  <span className="font-body text-ink" style={{ fontSize: panelFonts.value }}>{data.spectralData.nebulaDensity}</span>
                 </div>
                 <div className="flex justify-between items-end gap-2">
                   <Definable
@@ -269,20 +269,20 @@ export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: str
                     className={METRIC_LABEL_CLASSES}
                     style={{ fontSize: panelFonts.label }}
                   />
-                  <span className="font-body text-phosphor" style={{ fontSize: panelFonts.value }}>{data.spectralData.signalDrift}</span>
+                  <span className="font-body text-ink" style={{ fontSize: panelFonts.value }}>{data.spectralData.signalDrift}</span>
                 </div>
               </div>
             </WindowPanel>
 
             <WindowPanel title="Mythological Origin" titleFontSize={panelFonts.title}>
-              <p className="font-body text-body-sm text-phosphor/75 leading-relaxed">
+              <p className="font-body text-body-sm text-ink-soft leading-relaxed">
                 {data.mythology}
               </p>
             </WindowPanel>
 
             {data.practicalUses && (
               <WindowPanel title="Practical Uses" titleFontSize={panelFonts.title}>
-                <p className="font-body text-body-sm text-phosphor/75 leading-relaxed">
+                <p className="font-body text-body-sm text-ink-soft leading-relaxed">
                   {data.practicalUses}
                 </p>
               </WindowPanel>
@@ -290,7 +290,7 @@ export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: str
 
             {data.culturalSignificance && (
               <WindowPanel title="Cultural Significance" titleFontSize={panelFonts.title}>
-                <p className="font-body text-body-sm text-phosphor/75 leading-relaxed">
+                <p className="font-body text-body-sm text-ink-soft leading-relaxed">
                   {data.culturalSignificance}
                 </p>
               </WindowPanel>

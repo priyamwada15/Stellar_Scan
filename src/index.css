@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 @theme {
   --font-headline: "VT323", monospace;
   --font-body: "JetBrains Mono", monospace;
@@ -16,6 +18,18 @@
 
   --color-phosphor: #2ECC58;
   --color-phosphor-dim: rgba(46, 204, 88, 0.4);
+  --color-on-phosphor: #0d0d0d;  /* text on a solid phosphor fill */
+
+  /* Ink: text, hairlines and neutral fills. Matches phosphor in dark mode and
+     turns neutral in light mode, where phosphor is only an accent. */
+  --color-ink: #2ECC58;
+  --color-ink-soft: rgba(46, 204, 88, 0.75);   /* paragraphs */
+  --color-ink-muted: rgba(46, 204, 88, 0.55);  /* labels, captions */
+  --color-ink-faint: rgba(46, 204, 88, 0.3);   /* placeholders */
+  --color-signal: #2ECC58;                     /* accent-colored text */
+
+  --color-star: #2ECC58;
+  --color-stardust: #2ECC58;                   /* decorative background stars */
   --color-void: #0d0d0d;
   --color-void-dark: #020302;
   --color-void-light: #0B0D09;
@@ -23,9 +37,81 @@
   --color-accent: #35E6FF;
 }
 
+:root {
+  color-scheme: dark;
+  --glow-soft: rgba(46, 204, 88, 0.1);
+  /* Constellation glow */
+  --line-glow-size: 0px;
+  --line-glow-strength: 0;
+  --star-glow-size: 10px;
+  --star-glow-spread: 0px;
+  --star-glow-strength: 1;
+  --star-ring-size: 0px;
+  --star-ring-strength: 0;
+  --glow-line: drop-shadow(0 0 calc(var(--line-glow-size) / 4) rgba(46, 204, 88, var(--line-glow-strength))) drop-shadow(0 0 var(--line-glow-size) rgba(46, 204, 88, var(--line-glow-strength)));
+  --glow-star: 0 0 0 var(--star-ring-size) rgba(46, 204, 88, var(--star-ring-strength)), 0 0 var(--star-glow-size) var(--star-glow-spread) rgba(46, 204, 88, var(--star-glow-strength));
+  --glow-stardust: none;
+  --twinkle: twinkle;
+  --shadow-popover: 0 0 20px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 0 50px rgba(46, 204, 88, 0.2);
+  --constellation-lift: drop-shadow(0 26px 20px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 22px rgba(46, 204, 88, 0.45));
+  --contact-shadow: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.35) 50%, transparent 75%);
+  --outline-fill: transparent;
+  --disabled-fill: rgba(46, 204, 88, 0.2);
+  --scroll-thumb: #2ECC58;
+  --housing-from: #1c1c1a;
+  --housing-mid: #060605;
+  --housing-to: #020201;
+  --housing-rim: rgba(46, 204, 88, 0.35);
+  --housing-rim-blur: blur(2px);
+  --housing-rim-width: 2px;
+}
+
+/* Light mode: cool neutrals carry the page. Phosphor is too pale for text on
+   white (about 2:1), so it only appears as fills, underlines and marks. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-on-phosphor: #1d1d1f;
+  --color-ink: #1d1d1f;
+  --color-ink-soft: #424245;
+  --color-ink-muted: #6e6e73;
+  --color-ink-faint: #75757a;
+  --color-signal: #14752f;
+  --color-star: #1d1d1f;
+  --color-stardust: #6e6e73;
+  --color-void: #f5f5f7;
+  --color-void-dark: #ffffff;
+  --color-void-light: #ffffff;
+  --color-danger: #c9000f;
+  --color-accent: #1d1d1f;
+  --glow-soft: transparent;
+  --line-glow-size: 6px;
+  --line-glow-strength: 0.75;
+  --star-glow-size: 20px;
+  --star-glow-spread: 14px;
+  --star-glow-strength: 0.2;
+  --star-ring-size: 6.5px;
+  --star-ring-strength: 0.12;
+  --glow-stardust: 0 0 5px 1px rgba(46, 204, 88, 0.7);
+  --twinkle: twinkle-light;
+  --shadow-popover: 0 8px 28px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.14);
+  --constellation-lift: drop-shadow(0 18px 14px rgba(20, 117, 47, 0.22));
+  --contact-shadow: radial-gradient(ellipse at center, rgba(46, 204, 88, 0.22) 0%, rgba(46, 204, 88, 0.1) 50%, transparent 75%);
+  --outline-fill: #ffffff;
+  --disabled-fill: #e8e8ed;
+  --scroll-thumb: #86868b;
+  --housing-from: #ffffff;
+  --housing-mid: #ececf0;
+  --housing-to: #dcdce1;
+  --housing-rim: rgba(0, 0, 0, 0.16);
+  --housing-rim-blur: none;
+  --housing-rim-width: 1px;
+}
+
 @layer base {
   body {
-    @apply bg-void text-phosphor font-body uppercase selection:bg-phosphor selection:text-void overflow-x-hidden;
+    @apply bg-void text-ink font-body uppercase selection:bg-phosphor selection:text-on-phosphor overflow-x-hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -48,31 +134,36 @@
   .glow-text {
     text-shadow: 0 0 8px rgba(46, 204, 88, 0.6);
   }
+  [data-theme="light"] .glow-text {
+    text-shadow: none;
+  }
 
   .terminal-border {
-    @apply border border-phosphor/20;
+    @apply border border-ink/20;
   }
 
   .btn {
-    @apply font-body uppercase tracking-widest transition-all border border-phosphor/25;
+    @apply font-body uppercase tracking-widest transition-all border border-ink/25;
     font-size: var(--text-body-sm);
   }
 
   .btn-compact {
-    @apply font-body uppercase tracking-widest transition-all border border-phosphor/25;
+    @apply font-body uppercase tracking-widest transition-all border border-ink/25;
     font-size: var(--text-label);
   }
 
   .btn-primary {
-    @apply bg-phosphor text-void font-bold hover:brightness-110 active:scale-95;
+    @apply bg-phosphor text-on-phosphor font-bold hover:brightness-110 active:scale-95;
   }
 
   .btn-outline {
-    @apply text-phosphor/70 hover:bg-phosphor/10 hover:text-phosphor active:scale-95;
+    background-color: var(--outline-fill);
+    @apply text-ink-soft hover:bg-ink/10 hover:text-ink active:scale-95;
   }
 
   .btn-disabled {
-    @apply bg-phosphor/20 text-phosphor/55 cursor-not-allowed border-phosphor/10;
+    background-color: var(--disabled-fill);
+    @apply text-ink-muted cursor-not-allowed border-ink/10;
   }
 
   .btn-danger {
@@ -109,17 +200,17 @@
 }
 ::-webkit-scrollbar-track {
   background: var(--color-void-light);
-  border: 1px solid rgba(46, 204, 88, 0.25);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 25%, transparent);
 }
 ::-webkit-scrollbar-thumb {
   background-color: var(--color-void-light);
-  background-image: repeating-linear-gradient(45deg, var(--color-phosphor) 0, var(--color-phosphor) 2px, transparent 2px, transparent 4px);
+  background-image: repeating-linear-gradient(45deg, var(--scroll-thumb) 0, var(--scroll-thumb) 2px, transparent 2px, transparent 4px);
   opacity: 0.85;
-  border: 1px solid rgba(46, 204, 88, 0.25);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 25%, transparent);
 }
 ::-webkit-scrollbar-button {
   background-color: var(--color-void-light);
-  border: 1px solid rgba(46, 204, 88, 0.25);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 25%, transparent);
   height: 14px;
   width: 14px;
 }
@@ -134,6 +225,15 @@
   background-position: center;
 }
 
+[data-theme="light"] ::-webkit-scrollbar-button:vertical:start,
+[data-theme="light"]::-webkit-scrollbar-button:vertical:start {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpolygon points='5,0 10,6 0,6' fill='%2386868b'/%3E%3C/svg%3E");
+}
+[data-theme="light"] ::-webkit-scrollbar-button:vertical:end,
+[data-theme="light"]::-webkit-scrollbar-button:vertical:end {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpolygon points='0,0 10,0 5,6' fill='%2386868b'/%3E%3C/svg%3E");
+}
+
 /* Firefox-only fallback. This MUST stay behind a Firefox feature-detect:
    Chromium 121+ supports the standard `scrollbar-width`/`scrollbar-color`
    properties, and per spec ignores an element's ::-webkit-scrollbar-* rules
@@ -142,7 +242,7 @@
 @supports (-moz-appearance: none) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--color-phosphor) var(--color-void-light);
+    scrollbar-color: var(--scroll-thumb) var(--color-void-light);
   }
 }
 
@@ -159,6 +259,9 @@
 
 .flicker {
   animation: flicker 0.15s infinite;
+}
+[data-theme="light"] .flicker {
+  animation: none;
 }
 
 @keyframes crt-bezel-flicker {
@@ -178,4 +281,11 @@
 @keyframes twinkle {
   0%, 100% { opacity: var(--twinkle-min); }
   50% { opacity: var(--twinkle-max); }
+}
+
+/* On white, a small opacity change doesn't register, so light mode stars fade
+   out completely and swell as they return. */
+@keyframes twinkle-light {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  50% { opacity: var(--twinkle-max); transform: scale(1.3); }
 }

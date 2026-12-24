@@ -60,14 +60,14 @@ export const BootScreen: React.FC<{ onComplete: () => void }> = ({ onComplete })
 
   return (
     <main className="relative z-10 h-screen w-screen flex flex-col p-8 md:p-16 lg:p-24 overflow-hidden bg-void">
-      <header className="mb-12 border-b border-phosphor/20 pb-4 flex justify-between items-end">
+      <header className="mb-12 border-b border-ink/20 pb-4 flex justify-between items-end">
         <div>
           <h1 className="font-headline font-bold text-title tracking-[0.2em] glow-text uppercase">SYSTEM STATUS</h1>
-          <div className="bg-phosphor/10 px-3 py-1 inline-block mt-2">
-            <p className="font-body text-label uppercase tracking-[0.2em] text-phosphor">Authorization: Level 4 Required</p>
+          <div className="bg-ink/10 px-3 py-1 inline-block mt-2">
+            <p className="font-body text-label uppercase tracking-[0.2em] text-ink">Authorization: Level 4 Required</p>
           </div>
         </div>
-        <div className="text-right font-body text-label opacity-40">
+        <div className="text-right font-body text-label opacity-40 light:opacity-70">
           <p>LAT: 40.7128° N</p>
           <p>LNG: 74.0060° W</p>
         </div>
@@ -76,22 +76,22 @@ export const BootScreen: React.FC<{ onComplete: () => void }> = ({ onComplete })
       <section className="flex-grow font-mono text-body-sm space-y-2 overflow-hidden flicker">
         {visibleLogs.map((log, i) => (
           <div key={i} className="flex items-center space-x-4">
-            <span className="opacity-30">[{String(i * 42).padStart(8, '0')}]</span>
-            <span className="text-phosphor">{log}</span>
+            <span className="opacity-30 light:opacity-70">[{String(i * 42).padStart(8, '0')}]</span>
+            <span className="text-ink">{log}</span>
           </div>
         ))}
         {visibleLogs.length === BOOT_LOGS.length && (
           <div className="flex items-center space-x-4 animate-pulse mt-4">
-            <span className="opacity-30">[000.9999]</span>
-            <span className="text-phosphor font-bold">AWAITING_USER_HANDSHAKE_</span>
+            <span className="opacity-30 light:opacity-70">[000.9999]</span>
+            <span className="text-ink font-bold">AWAITING_USER_HANDSHAKE_</span>
           </div>
         )}
       </section>
 
-      <footer className="mt-auto pt-8 border-t border-phosphor/20">
+      <footer className="mt-auto pt-8 border-t border-ink/20">
         <div className="w-full">
           <Meter label="INITIALIZING SESSION..." value={`${progress}%`} percent={progress} />
-          <div className="font-body text-label tracking-tighter opacity-60 mt-2">
+          <div className="font-body text-label tracking-tighter opacity-60 light:opacity-70 mt-2">
             <span>TRANSFER RATE: 1.4 GB/S</span>
           </div>
         </div>
