@@ -55,14 +55,14 @@ export const BootScreen: React.FC<{ onComplete: () => void }> = ({ onComplete })
 
   return (
     <main className="relative z-10 h-screen w-screen flex flex-col p-8 md:p-16 lg:p-24 overflow-hidden bg-void">
-      <header className="mb-12 border-b border-ink/20 pb-4 flex justify-between items-end">
+      <header className="mb-12 border-b border-ink/20 pb-4 flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-end">
         <div>
           <h1 className="font-headline font-bold text-title tracking-[0.2em] glow-text uppercase">SYSTEM STATUS</h1>
           <div className="bg-ink/10 px-3 py-1 inline-block mt-2">
             <p className="font-body text-label uppercase tracking-[0.2em] text-ink">Authorization: Level 4 Required</p>
           </div>
         </div>
-        <div className="text-right font-body text-label opacity-40 light:opacity-70">
+        <div className="flex gap-6 sm:block sm:text-right whitespace-nowrap font-body text-label opacity-40 light:opacity-70">
           <p>LAT: 40.7128° N</p>
           <p>LNG: 74.0060° W</p>
         </div>

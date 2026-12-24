@@ -63,7 +63,7 @@ export const ScannerInput: React.FC<{
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 flex-grow">
         <div className="lg:col-span-12 flex flex-col gap-8">
           <section>
-            <h2 className="font-headline text-display font-extrabold text-ink mb-4 tracking-tighter glow-text uppercase">
+            <h2 className="font-headline text-display font-extrabold text-ink mb-4 tracking-tighter glow-text leading-none uppercase">
               INITIALIZE SCANNER
             </h2>
             <p className="font-body text-body text-ink-soft mb-8 leading-relaxed">

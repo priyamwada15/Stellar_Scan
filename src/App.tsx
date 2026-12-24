@@ -8,7 +8,7 @@ import { ScannerInput } from './components/ScannerInput';
 import { ConstellationDetail } from './components/ConstellationDetail';
 import { PixelLoader } from './components/PixelLoader';
 import { AppScreen, Constellation, ScanLocation } from './types';
-import { getConstellationData } from './services/geminiService';
+import { getConstellationData } from './services/constellationService';
 
 export default function App() {
   const [screen, setScreen] = useState<AppScreen>('BOOT');

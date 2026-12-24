@@ -49,6 +49,49 @@ export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: str
     value: [12, 8, 20],
   });
 
+  // Rendered over the map from md up, and below it on phones, where the map is
+  // too small to hold the panel without hiding the constellation.
+  const starDataPanel = selectedStar && (
+    <WindowPanel
+      title="Star Data"
+      className="bg-void-dark md:bg-void-dark/90 md:backdrop-blur-sm"
+      onClose={() => setSelectedStarIndex(null)}
+      titleFontSize={panelFonts.title}
+    >
+      <div className="space-y-2">
+        <div>
+          <div className="uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Designation</div>
+          <div className="text-ink font-body" style={{ fontSize: panelFonts.value }}>{selectedStar.name || `STAR_${data.name.slice(0,3)}_${selectedStarIndex}`}</div>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <div>
+            <div className="uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Magnitude</div>
+            <div className="text-ink font-body" style={{ fontSize: panelFonts.value }}>
+              {selectedStar.magnitude !== undefined ? selectedStar.magnitude.toFixed(2) : 'N/A'}
+            </div>
+          </div>
+          <div>
+            <div className="uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Class</div>
+            <div className="text-ink font-body" style={{ fontSize: panelFonts.value }}>{selectedStar.spectralClass || 'N/A'}</div>
+          </div>
+        </div>
+        {selectedStar.starType && (
+          <div>
+            <div className="uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Star Type</div>
+            <div className="text-ink font-body" style={{ fontSize: panelFonts.value }}>{selectedStar.starType}</div>
+          </div>
+        )}
+        {selectedStar.distance !== undefined && (
+          <div>
+            <div className="uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Distance</div>
+            <div className="text-ink font-body" style={{ fontSize: panelFonts.value }}>{selectedStar.distance.toLocaleString()} LY</div>
+            <div className="text-ink-muted" style={{ fontSize: panelFonts.label }}>{voyagerTravelTime(selectedStar.distance)} by spacecraft</div>
+          </div>
+        )}
+      </div>
+    </WindowPanel>
+  );
+
   return (
     <main className="pt-24 pb-12 px-6 max-w-7xl mx-auto">
       {showExport && <ExportCard data={data} scanDate={currentScanDate} location={scanLocation} onClose={() => setShowExport(false)} />}
@@ -110,46 +153,9 @@ export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: str
                   </div>
 
                   {/* Star Data Overlay */}
-                  {selectedStar && (
-                    <div className="absolute top-4 right-4 w-52 z-20 animate-in fade-in slide-in-from-right-4 duration-300">
-                      <WindowPanel
-                        title="Star Data"
-                        className="bg-void-dark/90 backdrop-blur-sm"
-                        onClose={() => setSelectedStarIndex(null)}
-                        titleFontSize={panelFonts.title}
-                      >
-                        <div className="space-y-2">
-                          <div>
-                            <div className="uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Designation</div>
-                            <div className="text-ink font-body" style={{ fontSize: panelFonts.value }}>{selectedStar.name || `STAR_${data.name.slice(0,3)}_${selectedStarIndex}`}</div>
-                          </div>
-                          <div className="grid grid-cols-2 gap-2">
-                            <div>
-                              <div className="uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Magnitude</div>
-                              <div className="text-ink font-body" style={{ fontSize: panelFonts.value }}>
-                                {selectedStar.magnitude !== undefined ? selectedStar.magnitude.toFixed(2) : 'N/A'}
-                              </div>
-                            </div>
-                            <div>
-                              <div className="uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Class</div>
-                              <div className="text-ink font-body" style={{ fontSize: panelFonts.value }}>{selectedStar.spectralClass || 'N/A'}</div>
-                            </div>
-                          </div>
-                          {selectedStar.starType && (
-                            <div>
-                              <div className="uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Star Type</div>
-                              <div className="text-ink font-body" style={{ fontSize: panelFonts.value }}>{selectedStar.starType}</div>
-                            </div>
-                          )}
-                          {selectedStar.distance !== undefined && (
-                            <div>
-                              <div className="uppercase text-ink-muted" style={{ fontSize: panelFonts.label }}>Distance</div>
-                              <div className="text-ink font-body" style={{ fontSize: panelFonts.value }}>{selectedStar.distance.toLocaleString()} LY</div>
-                              <div className="text-ink-muted" style={{ fontSize: panelFonts.label }}>{voyagerTravelTime(selectedStar.distance)} by spacecraft</div>
-                            </div>
-                          )}
-                        </div>
-                      </WindowPanel>
+                  {starDataPanel && (
+                    <div className="hidden md:block absolute top-4 right-4 w-52 z-20 animate-in fade-in slide-in-from-right-4 duration-300">
+                      {starDataPanel}
                     </div>
                   )}
 
@@ -158,6 +164,8 @@ export const ConstellationDetail: React.FC<{ data: Constellation; scanDate?: str
                 </div>
               </div>
             </div>
+
+            {starDataPanel && <div className="md:hidden">{starDataPanel}</div>}
           </div>
         </div>
 
